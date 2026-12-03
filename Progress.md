@@ -12,7 +12,7 @@ Tick a box when the section's exercises are done (or deliberately skipped — sa
 ## 2. Basics
 
 - [x] 2.1 Calculating — `my_files/C02_Basics/S01_Calculating.lean`
-- [ ] 2.2 Proving Identities in Algebraic Structures — `my_files/C02_Basics/S02_Proving_Identities_in_Algebraic_Structures.lean`
+- [x] 2.2 Proving Identities in Algebraic Structures — `my_files/C02_Basics/S02_Proving_Identities_in_Algebraic_Structures.lean`
 - [ ] 2.3 Using Theorems and Lemmas — `my_files/C02_Basics/S03_Using_Theorems_and_Lemmas.lean`
 - [ ] 2.4 More examples using apply and rw — `my_files/C02_Basics/S04_More_on_Order_and_Divisibility.lean`
 - [ ] 2.5 Proving Facts about Algebraic Structures — `my_files/C02_Basics/S05_Proving_Facts_about_Algebraic_Structures.lean`
@@ -92,3 +92,4 @@ Add a dated line per study session: what was done, what was hard.
 - 2026-12-03: Codespace set up on the fork (slim Mathlib fetch). Lean checks `my_files/C02_Basics/S01_Calculating.lean`. No exercises done yet.
 - 2026-12-03: Finished 2.1 Calculating (fork commit `d6c48dc`, no `sorry` left). Learned `rw` with explicit arguments, `_` placeholders and `←`, Lean's hidden left-grouping brackets and the order in which `rw` searches, and `calc` chains. Proved $(a+b)^2$ by pushing both sides into right-bracketed form, and $(a+b)(a-b)$ with `sub_add` and `sub_self`. The Infoview stayed blank in the original browser and works in Chrome.
 - 2026-12-03: Started 2.2. Proved `add_neg_cancel_right`, `add_left_cancel` and `add_right_cancel`, each in three rewrites: the lemma backwards with explicit arguments, then the hypothesis, then the lemma forwards. Also proved `mul_zero` and `zero_mul` (the user reports these done). Learned what `Type*`, `[Ring R]` and `namespace` do, and why `← add_zero` fails (its pattern is a bare variable). Commit `95af347` contains `zero_mul` (`mul_zero` is a worked example in the book). The next exercise is `neg_eq_of_add_eq_zero`.
+- 2026-12-04: Finished 2.2 (fork commits `99d06e6`, `ba9a483`, no `sorry` left). Proved `neg_eq_of_add_eq_zero`, `eq_neg_of_add_eq_zero`, `neg_neg`, `self_sub`, `two_mul`, `mul_inv_cancel` and `mul_one`; Claude wrote `mul_inv_rev` on request. Learned `nth_rw` and explicit arguments to pick one occurrence, why `←` with a bare-variable side (`one_mul`, `add_zero`) over-matches, `apply` versus `exact`, binary `-` versus unary `-` (`sub_eq_add_neg`), and `calc` chains (skeleton with `sorry` first, last right side must equal the goal's). In the group exercises, derived right-sided facts from left-sided axioms without circular use of Mathlib's `mul_one`. Copilot completions are off locally in `.vscode/settings.json` (not committed). Next: 2.3 Using Theorems and Lemmas.
