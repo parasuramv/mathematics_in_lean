@@ -4,3 +4,11 @@
 .lake
 /.cache
 .DS_Store
+
+# Local study instructions and notes
+/AGENTS.md
+/CLAUDE.md
+/CLAUDE.local.md
+/.claude/
+/Setup.md
+/notes/
