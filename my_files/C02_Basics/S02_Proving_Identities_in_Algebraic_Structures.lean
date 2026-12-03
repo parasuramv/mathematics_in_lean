@@ -113,7 +113,7 @@ theorem one_add_one_eq_two : 1 + 1 = (2 : R) := by
   norm_num
 
 theorem two_mul (a : R) : 2 * a = a + a := by
-  sorry
+  rw [← one_add_one_eq_two, add_mul, one_mul]
 
 end MyRing
 
@@ -136,13 +136,27 @@ variable {G : Type*} [Group G]
 namespace MyGroup
 
 theorem mul_inv_cancel (a : G) : a * a⁻¹ = 1 := by
-  sorry
+  calc
+    a * a⁻¹ = 1 * (a * a⁻¹) := by rw [one_mul]
+    _ = a⁻¹⁻¹ * a⁻¹ * (a * a⁻¹) := by rw [inv_mul_cancel]
+    _ = a⁻¹⁻¹ * (a⁻¹ * a) * a⁻¹ := by rw [mul_assoc, mul_assoc, mul_assoc]
+    _ = a⁻¹⁻¹ * 1 * a⁻¹ := by rw [inv_mul_cancel]
+    _ = 1 := by rw [mul_assoc, one_mul, inv_mul_cancel]
 
 theorem mul_one (a : G) : a * 1 = a := by
-  sorry
+  calc
+    a * 1 = a * (a⁻¹ * a) := by rw [inv_mul_cancel]
+    _ = a := by rw [← mul_assoc, mul_inv_cancel, one_mul]
 
 theorem mul_inv_rev (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹ := by
-  sorry
+  calc
+    (a * b)⁻¹ = (a * b)⁻¹ * 1 := by rw [mul_one]
+    _ = (a * b)⁻¹ * (a * a⁻¹) := by rw [mul_inv_cancel a]
+    _ = (a * b)⁻¹ * (a * 1 * a⁻¹) := by rw [mul_one]
+    _ = (a * b)⁻¹ * (a * (b * b⁻¹) * a⁻¹) := by rw [mul_inv_cancel b]
+    _ = (a * b)⁻¹ * (a * b) * (b⁻¹ * a⁻¹) := by rw [mul_assoc, mul_assoc, mul_assoc, mul_assoc]
+    _ = 1 * (b⁻¹ * a⁻¹) := by rw [inv_mul_cancel (a * b)]
+    _ = b⁻¹ * a⁻¹ := by rw [one_mul]
 
 end MyGroup
 
