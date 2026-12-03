@@ -117,8 +117,6 @@ example : (a + b) * (c + d) = a * c + a * d + b * c + b * d := by
     _ = a * c + a * d + b * c + b * d := by
       rw [mul_add, mul_add, ← add_assoc]
 
-end
-
 -- EXAMPLES.
 
 example (a b : ℝ) : (a + b) * (a - b) = a ^ 2 - b ^ 2 := by
