@@ -74,6 +74,7 @@ variable (a b c : ℝ)
 #check mul_assoc c a b
 #check mul_comm a
 #check mul_comm
+#check a + b * c
 
 end
 
@@ -97,11 +98,11 @@ example : (a + b) * (a + b) = a * a + 2 * (a * b) + b * b :=
 example : (a + b) * (a + b) = a * a + 2 * (a * b) + b * b :=
   calc
     (a + b) * (a + b) = a * a + b * a + (a * b + b * b) := by
-      sorry
+      rw [mul_add, add_mul, add_mul]
     _ = a * a + (b * a + a * b) + b * b := by
-      sorry
+      rw [add_assoc, add_assoc, add_assoc]
     _ = a * a + 2 * (a * b) + b * b := by
-      sorry
+      rw [mul_comm b a, two_mul]
 
 end
 
@@ -110,11 +111,22 @@ section
 variable (a b c d : ℝ)
 
 example : (a + b) * (c + d) = a * c + a * d + b * c + b * d := by
-  sorry
+  calc
+    (a + b) * (c + d) = a * (c + d) + b * (c + d) :=  by
+      rw [add_mul]
+    _ = a * c + a * d + b * c + b * d := by
+      rw [mul_add, mul_add, ← add_assoc]
+
+end
+
 -- EXAMPLES.
 
 example (a b : ℝ) : (a + b) * (a - b) = a ^ 2 - b ^ 2 := by
-  sorry
+  calc
+    (a + b) * (a - b) = a * a - b * b := by
+      rw [add_mul, mul_sub, mul_sub, add_sub, sub_add, mul_comm  a b, sub_self, sub_zero]
+    _ = a ^ 2 - b ^ 2 :=  by
+      rw [pow_two, pow_two]
 
 #check pow_two a
 #check mul_sub a b c
